@@ -3,7 +3,9 @@ import { createRoot } from "react-dom/client";
 import BorderGlow from "./BorderGlow";
 import SideRays from "./SideRays";
 import TargetCursor from "./TargetCursor";
-import { Menu, X } from "lucide-react";
+import ContactBackground from "./ContactBackground";
+import SpecularInteractions from "./SpecularInteractions";
+import { Menu, X, Play } from "lucide-react";
 import "./styles.css";
 
 const isLocalPreview =
@@ -14,13 +16,14 @@ const ossSiteBaseUrl = "https://yousen-ai-portfolio.oss-cn-hangzhou.aliyuncs.com
 const releaseSiteAsset = (path) =>
   isLocalPreview ? siteAsset(path) : `${ossSiteBaseUrl}${path}`;
 const posterUrl = (fileName) => releaseSiteAsset(`posters/${fileName}`);
-const getPosterStyle = (scale = 1, offsetX = 0) => scale === 1 && offsetX === 0 ? undefined : {
+const getPosterStyle = (scale = 1, offsetX = 0, position) => scale === 1 && offsetX === 0 ? (position ? { objectPosition: position } : undefined) : {
   position: "absolute",
   width: `${scale * 100}%`,
   height: `${scale * 100}%`,
   left: `${(1 - scale) * 50 + offsetX}%`,
   top: `${(1 - scale) * 50}%`,
   maxWidth: "none",
+  objectPosition: position,
 };
 const ossMediaBaseUrl = "https://yousen-ai-portfolio.oss-cn-hangzhou.aliyuncs.com/videos/";
 const releaseMediaUrl = (fileName) =>
@@ -62,10 +65,20 @@ const stats = [
 
 const projectGroups = [
   {
-    category: "真人",
+    category: "真人影像",
     label: "Live Action",
     desc: "真人影像、AI MV、虚实结合视觉与可控生成流程。",
     works: [
+      {
+        title: "《尸变》",
+        type: "Original AI Drama Series",
+        video: releaseMediaUrl("live-shibian-ep1.mp4"),
+        poster: siteAsset("posters/live-shibian.png"),
+        episodes: [
+          { label: "第一集", video: releaseMediaUrl("live-shibian-ep1.mp4") },
+          { label: "第二集", video: releaseMediaUrl("live-shibian-ep2.mp4") },
+        ],
+      },
       {
         title: "《LPL 官方概念  赛事主题 PV》",
         type: "Live Action Edit",
@@ -101,15 +114,26 @@ const projectGroups = [
     ],
   },
   {
-    category: "卡通 IP",
-    label: "Cartoon IP",
+    category: "动画与 IP",
+    label: "Animation & IP",
     desc: "角色设定、IP 世界观、表情动作延展与系列化视觉资产。",
     works: [
+      {
+        title: "《标准答案》· 黑客松创作短片",
+        type: "Hackathon Short Film",
+        video: releaseMediaUrl("cartoon-standard-answer.mp4"),
+        poster: siteAsset("posters/cartoon-standard-answer.jpg"),
+        posterScale: 1.03,
+        posterPosition: "50% 46%",
+        posterTime: 250,
+      },
       {
         title: "《泡泡玛特  品牌 PV》",
         type: "Cartoon IP Film",
         video: releaseMediaUrl("cartoon-popmart-pv.mp4"),
         poster: posterUrl("cartoon-popmart-pv-lite.jpg"),
+        posterScale: 1.03,
+        posterPosition: "50% 43%",
         posterTime: 4,
       },
       {
@@ -140,8 +164,8 @@ const projectGroups = [
     ],
   },
   {
-    category: "恐怖",
-    label: "Horror",
+    category: "惊悚短剧",
+    label: "Horror Series",
     desc: "恐怖氛围、悬疑节奏、暗黑视觉与情绪化镜头语言。",
     works: [
       {
@@ -161,8 +185,8 @@ const projectGroups = [
     ],
   },
   {
-    category: "漫剧",
-    label: "Comic Drama",
+    category: "AI 漫剧",
+    label: "AI Comic Series",
     desc: "AI 漫剧分镜、角色一致性、动态镜头与批量化内容生产。",
     works: [
       {
@@ -216,10 +240,10 @@ const strengths = [
 ];
 
 const heroCategories = [
-  { name: "真人", target: "live-action" },
-  { name: "卡通 IP", target: "cartoon-ip" },
-  { name: "恐怖", target: "horror" },
-  { name: "漫剧", target: "comic-drama" },
+  { name: "真人影像", target: "live-action" },
+  { name: "动画与 IP", target: "cartoon-ip" },
+  { name: "惊悚短剧", target: "horror" },
+  { name: "AI 漫剧", target: "comic-drama" },
 ];
 
 function CursorGlow() {
@@ -645,7 +669,7 @@ function WorkMarquee({ works, reverse = false }) {
             className={`creatorMarqueeCard${index >= works.length * 2 ? " isMarqueeExtra" : ""}`}
             key={`${work.title}-${index}`}
           >
-            <img src={work.poster} alt="" loading="eager" decoding="async" style={getPosterStyle(work.posterScale, work.posterOffsetX)} />
+            <img src={work.poster} alt="" loading="eager" decoding="async" style={getPosterStyle(work.posterScale, work.posterOffsetX, work.posterPosition)} />
             <figcaption>
               <span>{work.title}</span>
               <small>{work.type}</small>
@@ -720,6 +744,79 @@ function ViewportPerformance() {
   }, []);
 
   return null;
+}
+
+function ProjectVideoModal({ project, onClose }) {
+  const [episodeIndex, setEpisodeIndex] = React.useState(0);
+  const playerRef = React.useRef(null);
+  const closeRef = React.useRef(null);
+  const episodes = project.episodes;
+  const episode = episodes?.[episodeIndex];
+  const videoSrc = episode?.video || project.video;
+
+  React.useEffect(() => {
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => previousFocus?.focus?.({ preventScroll: true });
+  }, []);
+
+  React.useEffect(() => {
+    const player = playerRef.current;
+    return () => {
+      player?.pause();
+      player?.removeAttribute("src");
+      player?.load();
+    };
+  }, [videoSrc]);
+
+  return (
+    <div className={`videoModal${episodes ? " videoModalSeries" : ""}`} role="dialog" aria-modal="true" aria-label={project.title} onClick={onClose}>
+      <button ref={closeRef} className="videoModalClose" type="button" aria-label="Close video" onClick={onClose}>
+        Close
+      </button>
+      <div className={`videoModalInner${episodes ? " hasEpisodes" : ""}`} onClick={(event) => event.stopPropagation()}>
+        <div className="videoModalMain">
+          <video
+            key={videoSrc}
+            ref={playerRef}
+            className="videoModalPlayer"
+            src={videoSrc}
+            poster={project.poster}
+            controls
+            autoPlay
+            preload="metadata"
+            playsInline
+          />
+          <div className="videoModalCaption">
+            <span>{project.type}</span>
+            <strong>{project.title}{episode ? ` · ${episode.label}` : ""}</strong>
+          </div>
+        </div>
+        {episodes && (
+          <aside className="videoModalEpisodes" aria-label="剧集选择">
+            <div className="videoModalSeriesHeading">
+              <h2>{project.title}</h2>
+              <p>{project.type}</p>
+            </div>
+            <div className="videoModalEpisodeList">
+              {episodes.map((item, index) => (
+                <button
+                  key={item.video}
+                  className="videoModalEpisode"
+                  type="button"
+                  aria-pressed={index === episodeIndex}
+                  onClick={() => setEpisodeIndex(index)}
+                >
+                  <Play size={15} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
+  );
 }
 
 function App() {
@@ -836,6 +933,7 @@ function App() {
   return (
     <>
     {!is360Browser && <TargetCursor />}
+    <SpecularInteractions />
     <div className="siteFrame">
       <header className="siteHeader">
         <nav className="nav shell" aria-label="主导航">
@@ -1107,7 +1205,7 @@ function App() {
                 >
                     <header className="creatorProjectPanelHeader">
                       <span className="creatorProjectNumber">{String(index + 1).padStart(2, "0")}</span>
-                      <div>
+                      <div className="creatorProjectHeading">
                         <span>{group.label}</span>
                         <h3>{group.category}</h3>
                       </div>
@@ -1132,7 +1230,7 @@ function App() {
                             setModalProject(project);
                           }}
                         >
-                          <img src={project.poster} alt={project.title} loading="lazy" style={getPosterStyle(project.posterScale, project.posterOffsetX)} />
+                          <img src={project.poster} alt={project.title} loading="lazy" style={getPosterStyle(project.posterScale, project.posterOffsetX, project.posterPosition)} />
                           <span className="creatorProjectPlay" aria-hidden="true">
                             <i>▶</i>
                             <b>PLAY SHOWREEL</b>
@@ -1166,6 +1264,7 @@ function App() {
         </section>
 
         <section className="creatorContact" id="contact">
+          <ContactBackground />
           <div className="creatorContactInner shell">
             <span className="creatorSectionKicker">CONTACT / 05</span>
             <h2>LET&apos;S MAKE<br />SOMETHING<br />REMARKABLE.</h2>
@@ -1382,39 +1481,9 @@ function App() {
         </div>}
       </div>
 
-      {modalProject ? (
-        <div
-          className="videoModal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={modalProject.title}
-          onClick={() => setModalProject(null)}
-        >
-          <button
-            className="videoModalClose"
-            type="button"
-            aria-label="Close video"
-            onClick={() => setModalProject(null)}
-          >
-            Close
-          </button>
-          <div className="videoModalInner" onClick={(event) => event.stopPropagation()}>
-            <video
-              className="videoModalPlayer"
-              src={modalProject.video}
-              poster={modalProject.poster}
-              controls
-              autoPlay
-              preload="metadata"
-              playsInline
-            />
-            <div className="videoModalCaption">
-              <span>{modalProject.type}</span>
-              <strong>{modalProject.title}</strong>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {modalProject && (
+        <ProjectVideoModal key={modalProject.video} project={modalProject} onClose={() => setModalProject(null)} />
+      )}
       </main>
     </div>
     </>

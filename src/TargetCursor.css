@@ -6,6 +6,7 @@
   width: 0;
   height: 0;
   pointer-events: none;
+  opacity: 0;
   mix-blend-mode: screen;
   will-change: transform;
 }
@@ -39,6 +40,18 @@
 .targetCursorCorner--tr { transform: translate(50%, -150%); border-left: 0; border-bottom: 0; }
 .targetCursorCorner--br { transform: translate(50%, 50%); border-left: 0; border-top: 0; }
 .targetCursorCorner--bl { transform: translate(-150%, 50%); border-right: 0; border-top: 0; }
+
+html.hasTargetCursor,
+html.hasTargetCursor body,
+html.hasTargetCursor a,
+html.hasTargetCursor button,
+html.hasTargetCursor [role="button"] {
+  cursor: none;
+}
+
+html.hasTargetCursor video {
+  cursor: auto;
+}
 
 @media (pointer: coarse) {
   .targetCursor { display: none; }

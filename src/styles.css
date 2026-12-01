@@ -1843,6 +1843,123 @@ html.is360Browser .creatorProjectPreview img {
   font-size: 22px;
 }
 
+.videoModalMain {
+  min-width: 0;
+}
+
+.videoModalInner.hasEpisodes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px;
+  gap: 28px;
+  align-items: start;
+}
+
+.hasEpisodes .videoModalPlayer {
+  display: block;
+  max-height: 72vh;
+}
+
+.videoModalEpisodes {
+  padding: 12px 0 12px 24px;
+  border-left: 1px solid rgba(243, 240, 232, 0.16);
+}
+
+.videoModalSeriesHeading h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.videoModalSeriesHeading p {
+  margin: 8px 0 24px;
+  color: rgba(243, 240, 232, 0.55);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.videoModalEpisodeList {
+  display: grid;
+  gap: 8px;
+}
+
+.videoModalEpisode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: rgba(243, 240, 232, 0.65);
+  background: rgba(255, 255, 255, 0.04);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.videoModalEpisode[aria-pressed="true"] {
+  border-color: rgba(246, 190, 37, 0.4);
+  color: #f6be25;
+  background: rgba(246, 190, 37, 0.09);
+}
+
+.videoModalEpisode:hover,
+.videoModalEpisode:focus-visible {
+  color: #f3f0e8;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.videoModalEpisode:focus-visible {
+  outline: 2px solid #f6be25;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .videoModal.videoModalSeries {
+    padding: 76px 12px 20px;
+  }
+
+  .videoModalInner.hasEpisodes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+  }
+
+  .hasEpisodes .videoModalPlayer {
+    max-height: 52dvh;
+  }
+
+  .videoModalEpisodes {
+    padding: 16px 0 4px;
+    border-left: 0;
+    border-top: 1px solid rgba(243, 240, 232, 0.16);
+  }
+
+  .videoModalSeriesHeading h2 {
+    font-size: 18px;
+  }
+
+  .videoModalSeriesHeading p {
+    margin: 4px 0 14px;
+    font-size: 12px;
+  }
+
+  .videoModalEpisodeList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .videoModalEpisode {
+    justify-content: center;
+    padding: 10px;
+  }
+}
+
 @media (max-width: 1280px) {
   .strengthGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -3142,6 +3259,41 @@ html.is360Browser .creatorProjectPreview img {
   letter-spacing: -0.05em;
 }
 
+.creatorProjectPanelHeader > .creatorProjectHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  margin-left: -10px;
+}
+
+.creatorProjectPanelHeader > .creatorProjectHeading h3 {
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.creatorProjectPanelHeader > .creatorProjectHeading > span {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .creatorProjectPanelHeader > .creatorProjectHeading {
+    gap: 4px;
+    margin-left: -4px;
+  }
+
+  .creatorProjectPanelHeader > .creatorProjectHeading > span {
+    font-size: 12px;
+  }
+}
+
 .creatorGhostButton {
   min-height: 48px;
   padding: 0 22px;
@@ -3303,16 +3455,37 @@ html.is360Browser .creatorProjectPreview img {
 }
 
 .creatorContact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(104px, 14vw, 210px) 0 clamp(92px, 11vw, 160px);
   background: var(--creator-bg);
 }
 
+.creatorContactBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 85%, transparent);
+}
+
 .creatorContactInner {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+@media (max-width: 900px) {
+  .creatorContactInner.shell {
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 .creatorContact h2 {
