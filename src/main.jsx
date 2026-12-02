@@ -5,6 +5,8 @@ import SideRays from "./SideRays";
 import TargetCursor from "./TargetCursor";
 import ContactBackground from "./ContactBackground";
 import SpecularInteractions from "./SpecularInteractions";
+import CornerCat from "./CornerCat";
+import CornerDog from "./CornerDog";
 import { Menu, X, Play } from "lucide-react";
 import "./styles.css";
 
@@ -934,6 +936,8 @@ function App() {
     <>
     {!is360Browser && <TargetCursor />}
     <SpecularInteractions />
+    <CornerCat hidden={Boolean(modalProject)} />
+    <CornerDog hidden={Boolean(modalProject)} />
     <div className="siteFrame">
       <header className="siteHeader">
         <nav className="nav shell" aria-label="主导航">

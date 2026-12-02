@@ -1,0 +1,126 @@
+/* Meshi the CSS Dog by David Khourshid, adapted and scoped for this portfolio. */
+.cornerDog {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: 100px;
+  height: 150px;
+  z-index: 110;
+  pointer-events: none;
+}
+.cornerDog[hidden] { display: none; }
+.cornerDogScale { position: absolute; bottom: 10px; left: 0; width: 100px; height: 100px; transform: scale(.5); transform-origin: center bottom; }
+.cornerDog .meshiDog {
+  position: relative;
+  display: block;
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.meshiDog *, .meshiDog *::before, .meshiDog *::after { box-sizing: border-box; }
+.meshiDog div, .meshiDog i { position: absolute; display: block; }
+.meshiDog:focus-visible { outline: 2px solid #f6be25; outline-offset: 12px; }
+.meshiBody, .meshiTorso, .meshiHead { border-radius: 50%; background: white; width: 100%; height: 100%; }
+.meshiBody { top: -50%; animation: meshiBody .4s ease-in-out infinite alternate; }
+.meshiTorso { top: -20%; animation: meshiTorso .4s ease-in-out infinite alternate-reverse; }
+.meshiBody, .meshiTorso { box-shadow: inset 0 -15px 0 #eaebec; }
+.meshiHead { top: 0; }
+.meshiEyes { width: 60%; top: 55%; left: 20%; z-index: 1; }
+.meshiEyes::before { content: ""; position: absolute; width: 40px; height: 40px; border-radius: 40px; background: #ffa500; top: -10px; left: -10px; border-right: 4px solid white; transform: rotate(-45deg); }
+.meshiEyes i { width: 10px; height: 10px; border-radius: 50%; background: #000; animation: meshiBlink 1.8s infinite; }
+.meshiEyes i:first-child { left: 0; }
+.meshiEyes i:last-child { right: 0; }
+.meshiMuzzle { width: 60%; left: 20%; height: 50%; bottom: -15%; border-radius: 0 0 100% 100%; background: white; }
+.meshiMuzzle::before, .meshiMuzzle::after { content: ""; position: absolute; display: block; }
+.meshiMuzzle::before { width: 6px; height: 20px; bottom: 0; left: calc(50% - 3px); background: #eaebec; }
+.meshiMuzzle::after { background: black; width: 20px; height: 15px; bottom: 12px; left: calc(50% - 10px); border-radius: 50% 50% 60% 60%; }
+.meshiTongue { width: 40px; height: 100%; left: calc(50% - 20px); z-index: -1; transform-origin: center top; animation: meshiTongue 1.8s -.05s ease-in-out infinite; }
+.meshiTongue::before { content: ""; position: absolute; width: 100%; height: 100%; border-radius: 40px; background: #fd3163; animation: meshiPant .1s ease-in-out infinite alternate; }
+.meshiEars { width: 40%; top: 25%; left: 30%; animation: meshiEars 1.8s .1s ease infinite; }
+.meshiEars i { bottom: -10px; height: 50px; width: 50px; background: #eaebec; }
+.meshiEars i:first-child { border-radius: 0 80% 0 80%; right: 100%; box-shadow: inset -15px 15px 0 1px white; transform-origin: right bottom; transform: rotate(10deg); }
+.meshiEars i:last-child { border-radius: 80% 0 80% 0; left: 100%; box-shadow: inset 15px 15px 0 white; transform-origin: left bottom; transform: rotate(-10deg); }
+.meshiTail { width: 22px; height: 24.2px; background: white; bottom: 40%; border-radius: 11px; left: calc(50% - 11px); transform-origin: center bottom; }
+.meshiTail .meshiTail { animation: meshiTailSegment .4s ease-in-out infinite alternate; }
+.meshiBody > .meshiTail { bottom: 90%; animation: meshiWag .4s ease-in-out infinite alternate; }
+.meshiHeadAim { inset: 0; width: 100%; height: 100%; transform: translate(var(--meshi-look-x, 0px), var(--meshi-look-y, 0px)) rotate(var(--meshi-head-turn, 0deg)); transition: transform .18s ease-out; }
+.meshiEyes i { transform: translate(var(--meshi-look-x, 0px), var(--meshi-look-y, 0px)); transition: transform .1s ease-out; }
+.cornerDog.isPetting .meshiEyes i { animation: none; opacity: 1; transform: translate(var(--meshi-look-x, 0px), var(--meshi-look-y, 0px)) scaleY(.25); }
+.cornerDog.isPetting .meshiTail, .cornerDog.isPlayingBall .meshiTail { animation-duration: .09s; }
+.meshiBallButton { position: absolute; right: -2px; bottom: 0; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+.meshiBallButton:focus-visible { outline: 2px solid #f6be25; border-radius: 50%; }
+.meshiBall { position: absolute; left: 8px; top: 8px; display: block; width: 16px; height: 16px; border-radius: 50%; background: #ffd34a; box-shadow: inset -3px -3px 0 #ca9417; transform: rotate(var(--ball-roll, 0deg)); }
+.meshiBall::after { content: ""; position: absolute; inset: 3px -1px; border: 1px solid #fff0bb; border-radius: 50%; transform: rotate(-35deg); }
+.meshiPaws { display: none !important; inset: 0; }
+.meshiPaws i { width: 18px; height: 32px; border-radius: 12px; background: #eaebec; bottom: -15px; transform-origin: center top; }
+.meshiPaws i:nth-child(odd) { left: 0; }
+.meshiPaws i:nth-child(even) { right: 0; }
+.meshiPaws i:nth-child(n+3) { bottom: 55px; background: white; }
+.cornerDog.isFetchingPose .meshiDog { transform: scaleX(var(--meshi-direction)) translateY(calc(-1 * var(--meshi-bob, 0px))); }
+.cornerDog.isFetchingPose .meshiBody { left: -8px; top: 23px; width: 100px; height: 64px; animation: none; z-index: 2; box-shadow: inset 0 -10px 0 #eaebec; }
+.cornerDog.isFetchingPose .meshiTorso { left: 8px; top: 30px; width: 94px; height: 58px; animation: none; z-index: 2; box-shadow: inset 0 -10px 0 #eaebec; }
+.cornerDog.isFetchingPose .meshiHeadAim { left: 34px; top: -3px; width: 82px; height: 82px; transform: rotate(3deg); z-index: 3; }
+.cornerDog.isFetchingPose .meshiEyes { left: 25%; width: 56%; }
+.cornerDog.isFetchingPose .meshiEyes::before { width: 35px; height: 35px; top: -9px; left: -9px; border-right-width: 3px; }
+.cornerDog.isFetchingPose .meshiEyes i { width: 9px; height: 9px; transform: translateX(2px); }
+.cornerDog.isFetchingPose .meshiEars i { width: 39px; height: 43px; }
+.cornerDog.isFetchingPose .meshiEars i:first-child { transform: rotate(24deg); }
+.cornerDog.isFetchingPose .meshiEars i:last-child { transform: rotate(-12deg); }
+.cornerDog.isFetchingPose .meshiMuzzle { left: 28%; width: 62%; }
+.cornerDog.isFetchingPose .meshiBody > .meshiTail { left: -2px; bottom: 48%; transform: rotate(-55deg); animation: none; }
+.cornerDog.isFetchingPose .meshiTail .meshiTail { animation-duration: .24s; }
+.cornerDog.isFetchingPose .meshiPaws { display: block !important; z-index: 1; }
+.cornerDog.isFetchingPose .meshiPaws i { top: auto; bottom: -20px; height: 48px; width: 16px; background: #eaebec; left: 8px; right: auto; }
+.cornerDog.isFetchingPose .meshiPaws i:nth-child(even) { left: 80px; }
+.cornerDog.isFetchingPose .meshiPaws i:nth-child(n+3) { bottom: -16px; background: #d8dcdd; }
+.cornerDog.isFetchingPose .meshiPaws i:nth-child(1), .cornerDog.isFetchingPose .meshiPaws i:nth-child(4) { transform: translate(calc(var(--meshi-step, 0) * 7px), calc(-1 * var(--meshi-lift, 0px))) rotate(calc(var(--meshi-step, 0) * -14deg)); }
+.cornerDog.isFetchingPose .meshiPaws i:nth-child(2), .cornerDog.isFetchingPose .meshiPaws i:nth-child(3) { transform: translate(calc(var(--meshi-step-inverse, 0) * 7px), calc(-1 * var(--meshi-lift-inverse, 0px))) rotate(calc(var(--meshi-step-inverse, 0) * -14deg)); }
+.cornerDog[data-fetch-phase="pickup"] .meshiPaws i { transform: none !important; }
+.cornerDog[data-fetch-phase="pickup"] .meshiDog { transform: scaleX(var(--meshi-direction)) translateY(2px); }
+.cornerDog[data-fetch-phase="return"] .meshiTongue { opacity: 0; }
+.cornerDog[data-fetch-phase="return"] .meshiBallButton { pointer-events: none; }
+.meshiAffection { position: absolute; left: 50%; bottom: 45px; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.meshiAffectionParticle { position: absolute; display: block; color: #ffe38b; opacity: 0; animation: meshiStarTwinkle 2.6s ease-in-out both; pointer-events: none; filter: drop-shadow(0 0 2px #ffd34a); }
+.meshiAffectionParticle.isHeart { left: -46px; top: 14px; color: #ef4444; animation: meshiAffectionBurst 2.8s cubic-bezier(.2,.7,.3,1) both; filter: none; }
+.meshiAffectionParticle svg { display: block; }
+@keyframes meshiStarTwinkle {
+  0%,100% { opacity: 0; transform: translate(var(--burst-x),var(--burst-y)) rotate(var(--burst-turn)) scale(.2); }
+  20%,60% { opacity: 1; transform: translate(var(--burst-x),var(--burst-y)) rotate(var(--burst-turn)) scale(1); }
+  40%,80% { opacity: .3; transform: translate(var(--burst-x),var(--burst-y)) rotate(var(--burst-turn)) scale(.45); }
+}
+@keyframes meshiAffectionBurst {
+  0% { opacity: 0; transform: translate(-50%,0) scale(.2); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--burst-x)), var(--burst-y)) rotate(var(--burst-turn)) scale(1); }
+}
+.cornerDog.isDragging .meshiDog { cursor: grabbing; }
+.cornerDog.isDragging *, .cornerDog.isDragging *::before { animation-play-state: paused !important; }
+.cornerDog.isSleeping *, .cornerDog.isSleeping *::before, .cornerDog[hidden] *, .cornerDog[hidden] *::before { animation-play-state: paused !important; }
+@keyframes meshiBody { from { transform: translateX(-10%); } to { transform: translateX(10%); } }
+@keyframes meshiTorso { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+@keyframes meshiBlink { 0%,100% { opacity: 1; animation-timing-function: step-end; } 50%,55% { opacity: 0; animation-timing-function: step-start; } }
+@keyframes meshiTongue { 0%,100%,33.33%,66.67% { transform: rotate(0); } 16.67% { transform: rotate(30deg); } 50%,83.33% { transform: rotate(-20deg); } }
+@keyframes meshiPant { from { transform: translateY(5%); } to { transform: translateY(22%); } }
+@keyframes meshiEars { 0%,33.3%,66%,100% { transform: rotate(0); } 5%,50.3%,79.6% { transform: rotate(5deg); } 12%,42.3%,71.6% { transform: rotate(-5deg); } }
+@keyframes meshiTailSegment { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes meshiWag { from { transform: rotate(-45deg); } to { transform: rotate(45deg); } }
+@media (max-width: 900px) {
+  .cornerDog { width: 80px; height: 120px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .cornerDogScale { left: -10px; transform: scale(.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cornerDog *, .cornerDog *::before { animation: none !important; }
+  .cornerDog .meshiAffectionParticle { opacity: 1; transform: translate(calc(-50% + var(--burst-x)), var(--burst-y)); }
+}

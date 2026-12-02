@@ -1,0 +1,80 @@
+.cornerCat {
+  --cat-cell: 80px;
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  top: calc((var(--site-header-height) - var(--cat-cell)) / 2);
+  width: var(--cat-cell);
+  height: var(--cat-cell);
+  z-index: 110;
+  isolation: isolate;
+}
+.cornerCat[hidden] { display: none; }
+.cornerCatPet {
+  position: relative;
+  display: block;
+  width: var(--cat-cell);
+  height: var(--cat-cell);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cornerCat.isDragging .cornerCatPet { cursor: grabbing; }
+.cornerCat[data-cat-mode="carried"] .cornerCatPet { animation: catCarry .65s ease-in-out infinite alternate; transform-origin: center 20%; }
+.cornerCat[data-cat-mode="landing"] .cornerCatPet { animation: catLand .35s ease-out; }
+.cornerCatSleep { position: absolute; right: 12px; top: 14px; color: #ddd4ff; font: 600 13px/1 system-ui, sans-serif; pointer-events: none; animation: catDoze 2.5s ease-in-out infinite; }
+.cornerCatSleep span { display: inline-block; font-size: 10px; transform: translate(3px, -8px); }
+@keyframes catCarry { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes catLand { 0% { transform: translateY(-5px); } 55% { transform: scale(1.08, .92); } 100% { transform: none; } }
+@keyframes catDoze { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+.cornerCatSprite {
+  display: block;
+  width: var(--cat-cell);
+  height: var(--cat-cell);
+  background-size: calc(var(--cat-cell) * 11) calc(var(--cat-cell) * 53);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.cornerCatAccessory { position: absolute; inset: 0; }
+.cornerCatCoats {
+  position: absolute;
+  top: calc(var(--cat-cell) - 4px);
+  left: 0;
+  display: flex;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid #ffffff30;
+  border-radius: 6px;
+  background: #161616;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s;
+}
+.cornerCat:hover .cornerCatCoats,
+.cornerCat:focus-within .cornerCatCoats { opacity: 1; visibility: visible; }
+.cornerCatCoats button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #f5b9ca;
+  cursor: pointer;
+}
+.cornerCatCoats button[aria-pressed="true"] { border-color: #f5c742; }
+.cornerCatCoats button span { width: 12px; height: 12px; border-radius: 50%; }
+.cornerCat button:focus-visible { outline: 2px solid #f5c742; outline-offset: 2px; }
+.cornerCatHeart { position: absolute; left: -4px; top: 10px; color: #fa526f; pointer-events: none; animation: catHeart 2.3s ease-out both; }
+@keyframes catHeart { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 20%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }
+@media (max-width: 760px) {
+  .cornerCat { --cat-cell: 64px; left: max(0px, env(safe-area-inset-left)); }
+  body:has(.cornerCat) .siteHeader .brand { margin-left: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .cornerCatHeart, .cornerCatSleep, .cornerCat .cornerCatPet { animation: none; } }
