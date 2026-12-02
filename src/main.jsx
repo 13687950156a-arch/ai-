@@ -7,6 +7,7 @@ import ContactBackground from "./ContactBackground";
 import SpecularInteractions from "./SpecularInteractions";
 import CornerCat from "./CornerCat";
 import CornerDog from "./CornerDog";
+import SocialLogoStrip from "./SocialLogoStrip";
 import { Menu, X, Play } from "lucide-react";
 import "./styles.css";
 
@@ -1291,6 +1292,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <SocialLogoStrip />
 
         {false && <div className="legacyLowerContent" aria-hidden="true">
       <section className="experience section motionSection" id="legacy-experience">

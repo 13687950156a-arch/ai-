@@ -1,0 +1,5 @@
+Platform marks sourced from Simple Icons:
+https://github.com/simple-icons/simple-icons
+Douyin uses the shared musical-note mark from the TikTok icon.
+Brand marks remain subject to their respective owners' trademark rights.
+LogoLoop source supplied by the user from React Bits.

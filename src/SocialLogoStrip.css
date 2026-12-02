@@ -1,0 +1,25 @@
+.socialLogoStrip {
+  --social-size: 15px;
+  position: relative;
+  background: var(--creator-bg, #0a0a0a);
+  padding: 62px 0 24px;
+  color: #a9acad;
+}
+.socialLogoStripInner { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; gap: 32px; max-width: 1120px; }
+.socialLogoStripInner.shell { width: calc(100% - 48px); max-width: none; }
+.socialLogoStrip .socialLogoStripHint { margin: 0; padding-top: 26px; color: var(--accent-yellow, #f6be25); font-size: 13px; font-weight: 400; line-height: 22px; letter-spacing: 0; white-space: nowrap; }
+.socialLogoStrip .logoloop { padding: 16px 0 32px; }
+.socialLogoStrip .logoloop__tip { color: #b9bcbd; font-size: 12px; letter-spacing: 0; }
+.socialLogoStrip .logoloop__content { padding: 4px 0; }
+.socialPlatform { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 156px; height: 34px; }
+.socialPlatformIcon { --mark-size: var(--social-size); display: block; width: 24px; height: 24px; flex: 0 0 auto; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: var(--mark-size) var(--mark-size); -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: var(--mark-size) var(--mark-size); }
+.socialPlatformName { font-family: inherit; font-size: var(--social-size); font-weight: 600; line-height: 24px; letter-spacing: 0; white-space: nowrap; }
+/* Compensate for the whitespace within each source SVG's square viewBox. */
+.socialPlatform--xiaohongshu .socialPlatformIcon { --mark-size: calc(var(--social-size) * 2.799); width: 56px; }
+.socialPlatform--bilibili .socialPlatformIcon { --mark-size: calc(var(--social-size) * 1.1236); }
+@media (max-width: 760px) {
+  .socialLogoStrip { padding: 44px 0 22px; }
+  .socialLogoStripInner.shell { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .socialLogoStrip .socialLogoStripHint { padding-top: 0; text-align: left; }
+  .socialPlatform { width: 132px; }
+}
