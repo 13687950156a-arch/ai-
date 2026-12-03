@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ballTrajectory, runProgress } from "./dogFetchMotion";
+import { ballTrajectory, runProgress, BALL_BUTTON_SIZE } from "./dogFetchMotion";
 
 export default function useDogFetch({ stage, ballButton, hidden, setPosition }) {
   const [phase, setPhase] = useState("idle");
@@ -49,14 +49,14 @@ export default function useDogFetch({ stage, ballButton, hidden, setPosition }) 
     setPosition({ x: rect.left, y: rect.top });
     setBallPosition({ x, y });
     const flight = ballTrajectory({ x, y, vx, vy, width: innerWidth, height: innerHeight });
-    const dogX = clamp(flight.landing.x - rect.width / 2 + 16, 4, innerWidth - rect.width - 4);
+    const dogX = clamp(flight.landing.x - rect.width / 2 + BALL_BUTTON_SIZE / 2, 4, innerWidth - rect.width - 4);
     const dogY = innerHeight - rect.height - 20;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const travel = Math.max(.55, Math.hypot(dogX - rect.left, dogY - rect.top) / 240 + .22);
     const duration = Math.max(travel, flight.duration - .1);
     const mouthPosition = () => {
       const mouth = node.querySelector(".meshiMuzzle").getBoundingClientRect();
-      return { left: mouth.left + mouth.width / 2 - 16, top: mouth.bottom - 18 };
+      return { left: mouth.left + mouth.width / 2 - BALL_BUTTON_SIZE / 2, top: mouth.bottom - BALL_BUTTON_SIZE / 2 - 2 };
     };
     const carry = () => gsap.set(ball, mouthPosition());
     const gait = (tween, startX) => {
@@ -64,7 +64,7 @@ export default function useDogFetch({ stage, ballButton, hidden, setPosition }) 
       const intensity = Math.min(1, progress / .15, (1 - progress) / .2);
       node.style.setProperty("--meshi-run-intensity", Math.max(0, intensity));
       const distance = Math.abs(Number(gsap.getProperty(node, "left")) - startX);
-      const scale = innerWidth <= 900 ? .35 : .5;
+      const scale = innerWidth <= 900 ? .28 : .4;
       const step = Math.sin(distance / (40 * scale) * Math.PI * 2) * Math.max(0, intensity);
       node.style.setProperty("--meshi-step", step);
       node.style.setProperty("--meshi-step-inverse", -step);
@@ -127,7 +127,7 @@ export default function useDogFetch({ stage, ballButton, hidden, setPosition }) 
     busy.current = true;
     suppress.current = true;
     setPhase("held");
-    setBallPosition({ x: clamp(p.x - p.offsetX, 4, innerWidth - 36), y: clamp(p.y - p.offsetY, 4, innerHeight - 36) });
+    setBallPosition({ x: clamp(p.x - p.offsetX, 4, innerWidth - BALL_BUTTON_SIZE - 4), y: clamp(p.y - p.offsetY, 4, innerHeight - BALL_BUTTON_SIZE - 4) });
   };
   const onPointerUp = event => {
     const p = press.current;
@@ -135,7 +135,7 @@ export default function useDogFetch({ stage, ballButton, hidden, setPosition }) 
     press.current = null;
     suppress.current = true;
     const velocityFade = Math.max(0, 1 - (performance.now() - p.time) / 100);
-    throwBall(clamp(event.clientX - p.offsetX, 4, innerWidth - 36), clamp(event.clientY - p.offsetY, 4, innerHeight - 36), p.moved ? p.vx * velocityFade : -650, p.moved ? p.vy * velocityFade : -500);
+    throwBall(clamp(event.clientX - p.offsetX, 4, innerWidth - BALL_BUTTON_SIZE - 4), clamp(event.clientY - p.offsetY, 4, innerHeight - BALL_BUTTON_SIZE - 4), p.moved ? p.vx * velocityFade : -650, p.moved ? p.vy * velocityFade : -500);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
   const onClick = event => {

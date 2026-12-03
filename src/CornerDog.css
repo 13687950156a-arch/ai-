@@ -1,7 +1,7 @@
 /* Meshi the CSS Dog by David Khourshid, adapted and scoped for this portfolio. */
 .cornerDog {
   position: fixed;
-  right: max(18px, env(safe-area-inset-right));
+  right: max(30px, env(safe-area-inset-right));
   bottom: max(20px, env(safe-area-inset-bottom));
   width: 100px;
   height: 150px;
@@ -9,7 +9,7 @@
   pointer-events: none;
 }
 .cornerDog[hidden] { display: none; }
-.cornerDogScale { position: absolute; bottom: 10px; left: 0; width: 100px; height: 100px; transform: scale(.5); transform-origin: center bottom; }
+.cornerDogScale { position: absolute; bottom: 10px; left: 0; width: 100px; height: 100px; transform: scale(.4); transform-origin: center bottom; }
 .cornerDog .meshiDog {
   position: relative;
   display: block;
@@ -58,10 +58,10 @@
 .meshiEyes i { transform: translate(var(--meshi-look-x, 0px), var(--meshi-look-y, 0px)); transition: transform .1s ease-out; }
 .cornerDog.isPetting .meshiEyes i { animation: none; opacity: 1; transform: translate(var(--meshi-look-x, 0px), var(--meshi-look-y, 0px)) scaleY(.25); }
 .cornerDog.isPetting .meshiTail, .cornerDog.isPlayingBall .meshiTail { animation-duration: .09s; }
-.meshiBallButton { position: absolute; right: -2px; bottom: 0; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+.meshiBallButton { position: absolute; right: -16px; bottom: 0; width: 39.04px; height: 39.04px; padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
 .meshiBallButton:focus-visible { outline: 2px solid #f6be25; border-radius: 50%; }
-.meshiBall { position: absolute; left: 8px; top: 8px; display: block; width: 16px; height: 16px; border-radius: 50%; background: #ffd34a; box-shadow: inset -3px -3px 0 #ca9417; transform: rotate(var(--ball-roll, 0deg)); }
-.meshiBall::after { content: ""; position: absolute; inset: 3px -1px; border: 1px solid #fff0bb; border-radius: 50%; transform: rotate(-35deg); }
+.meshiBall { position: absolute; left: 8px; top: 8px; display: block; width: 23.04px; height: 23.04px; border-radius: 50%; background: #ffd34a; box-shadow: inset -4.32px -4.32px 0 #ca9417; transform: rotate(var(--ball-roll, 0deg)); }
+.meshiBall::after { content: ""; position: absolute; inset: 6px -2px; border: 2px solid #fff0bb; border-radius: 50%; transform: rotate(-35deg); }
 .meshiPaws { display: none !important; inset: 0; }
 .meshiPaws i { width: 18px; height: 32px; border-radius: 12px; background: #eaebec; bottom: -15px; transform-origin: center top; }
 .meshiPaws i:nth-child(odd) { left: 0; }
@@ -117,8 +117,8 @@
 @keyframes meshiTailSegment { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
 @keyframes meshiWag { from { transform: rotate(-45deg); } to { transform: rotate(45deg); } }
 @media (max-width: 900px) {
-  .cornerDog { width: 80px; height: 120px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); }
-  .cornerDogScale { left: -10px; transform: scale(.35); }
+  .cornerDog { width: 80px; height: 120px; right: 26px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .cornerDogScale { left: -10px; transform: scale(.28); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cornerDog *, .cornerDog *::before { animation: none !important; }

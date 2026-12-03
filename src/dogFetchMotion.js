@@ -1,8 +1,10 @@
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+export const BALL_SIZE = 23.04;
+export const BALL_BUTTON_SIZE = BALL_SIZE + 16;
 
 export function ballTrajectory({ x, y, vx, vy, width, height }) {
-  const floor = height - 36;
-  const left = 4, right = width - 36;
+  const floor = height - BALL_BUTTON_SIZE - 4;
+  const left = 4, right = width - BALL_BUTTON_SIZE - 4;
   const dt = 1 / 120, gravity = 1700;
   x = clamp(x, left, right);
   y = clamp(y, 4, floor);
@@ -30,7 +32,7 @@ export function ballTrajectory({ x, y, vx, vy, width, height }) {
       if (y < 4) { y = 4; vy = Math.abs(vy) * .35; }
     }
     if (x < left || x > right) { x = clamp(x, left, right); vx *= -.5; }
-    spin += (x - previousX) / 8 * 180 / Math.PI;
+    spin += (x - previousX) / (BALL_SIZE / 2) * 180 / Math.PI;
     samples.push({ t: step * dt, x, y, spin });
     if (grounded && Math.abs(vx) < 6) break;
   }

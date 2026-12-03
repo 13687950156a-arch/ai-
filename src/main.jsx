@@ -8,6 +8,7 @@ import SpecularInteractions from "./SpecularInteractions";
 import CornerCat from "./CornerCat";
 import CornerDog from "./CornerDog";
 import SocialLogoStrip from "./SocialLogoStrip";
+import NavPixelFriends from "./NavPixelFriends";
 import { Menu, X, Play } from "lucide-react";
 import "./styles.css";
 
@@ -939,6 +940,7 @@ function App() {
     <SpecularInteractions />
     <CornerCat hidden={Boolean(modalProject)} />
     <CornerDog hidden={Boolean(modalProject)} />
+    <NavPixelFriends hidden={Boolean(modalProject)} />
     <div className="siteFrame">
       <header className="siteHeader">
         <nav className="nav shell" aria-label="主导航">
